@@ -3,22 +3,17 @@
 import Link from "next/link";
 import Header from "./Header";
 import Footer from "./Footer";
-import EnquireNow from "./EnquireNow";
 import ResponsiveWrapper from "./ResponsiveWrapper";
-import { EnquireNowProvider } from "../context/EnquireNowContext";
 import "./PageShell.css";
 
 /** Chrome shared by every standalone route, so pages stay plain server components. */
 export default function PageShell({ children }) {
     return (
-        <EnquireNowProvider>
             <ResponsiveWrapper>
                 <Header />
-                <EnquireNow />
                 <main className="page-main">{children}</main>
                 <Footer />
             </ResponsiveWrapper>
-        </EnquireNowProvider>
     );
 }
 

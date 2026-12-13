@@ -1,11 +1,13 @@
 // Shared by the Portfolio section and the /portfolio page's JSON-LD.
+// Items with `mobileImage` get the device showcase (web + phone, or phone only for apps).
 export const portfolioData = [
     {
         id: 1,
         title: "Saubhagya Weddings",
         category: "Website",
         description: "A wedding-planning brand site with elegant galleries and a simple booking enquiry flow.",
-        image: "/sau.webp",
+        image: "/projects/saubhagya-web.webp",
+        mobileImage: "/projects/saubhagya-mobile.webp",
         link: "https://saubhagya-one.vercel.app/",
     },
     {
@@ -13,7 +15,8 @@ export const portfolioData = [
         title: "Simnani Estates",
         category: "Website",
         description: "Property listings and lead-capture built for a growing real-estate brand.",
-        image: "/sim.webp",
+        image: "/projects/simnani-web.webp",
+        mobileImage: "/projects/simnani-mobile.webp",
         link: "https://www.simnaniestates.com/",
     },
     {
@@ -59,10 +62,11 @@ export const portfolioData = [
   
     {
         id: 8,
-        title: "Islamic Prayer Times",
+        title: "Raah-e-Hidayat",
         category: "Mobile App",
-        description: "A prayer-times companion app with accurate, location-aware schedules.",
+        description: "A prayer-times companion app with live countdowns, Jama'at times, Qibla finder, Quran and Tasbih — on Android and iOS.",
         image: "/pra.webp",
+        mobileImage: "/projects/raahehidayat-mobile.webp",
         link: "https://raahehidayat.vercel.app/",
     },
 ];

@@ -2,9 +2,76 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
+import { FaArrowRight, FaGooglePlay, FaApple } from "react-icons/fa";
 import { gsap } from "../../lib/gsap";
+import { useTilt } from "../../hooks/useTilt";
 import { portfolioData } from "../../data/portfolio";
 import "./Portfolio.css";
+
+const featured = portfolioData.filter((p) => p.mobileImage);
+const others = portfolioData.filter((p) => !p.mobileImage);
+
+/** Real desktop + mobile screenshots in device frames; apps get the phone alone. */
+function Showcase({ item }) {
+    const isApp = item.category === "Mobile App";
+    const zoneRef = useRef(null);
+    const devicesRef = useTilt(10, zoneRef);
+    const host = item.link.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+
+    return (
+        <article className={`pshow ${isApp ? "pshow--app" : ""}`} ref={zoneRef}>
+            <div className="pshow__stage">
+                <div className="pshow__devices" ref={devicesRef}>
+                    {!isApp && (
+                        <div className="pshow__browser">
+                            <div className="pshow__bar">
+                                <i /><i /><i />
+                                <span>{host}</span>
+                            </div>
+                            <div className="pshow__screen">
+                                <Image src={item.image} alt={`${item.title} website on desktop`} fill quality={90} sizes="(max-width: 900px) 90vw, 600px" />
+                            </div>
+                        </div>
+                    )}
+                    <div className="pshow__phone">
+                        <span className="pshow__notch" />
+                        <div className="pshow__screen">
+                            <Image
+                                src={item.mobileImage}
+                                alt={`${item.title} on mobile`}
+                                fill
+                                quality={90}
+                                sizes={isApp ? "280px" : "180px"}
+                            />
+                        </div>
+                    </div>
+                    {isApp && (
+                        <div className="pshow__phone pshow__phone--ghost" aria-hidden="true">
+                            <div className="pshow__screen">
+                                <Image src={item.mobileImage} alt="" fill quality={90} sizes="200px" />
+                            </div>
+                        </div>
+                    )}
+                </div>
+            </div>
+
+            <div className="pshow__info">
+                <span className="pshow__tag">{item.category}</span>
+                <h3 className="pshow__title">{item.title}</h3>
+                <p className="pshow__desc">{item.description}</p>
+                {isApp && (
+                    <div className="pshow__stores">
+                        <span><FaGooglePlay /> Android</span>
+                        <span><FaApple /> iOS</span>
+                    </div>
+                )}
+                <a className="pshow__link" href={item.link} target="_blank" rel="noopener noreferrer">
+                    View Project <FaArrowRight />
+                </a>
+            </div>
+        </article>
+    );
+}
 
 export default function Portfolio() {
     const sectionRef = useRef(null);
@@ -18,6 +85,16 @@ export default function Portfolio() {
                 ease: "power3.out",
                 stagger: 0.1,
                 scrollTrigger: { trigger: sectionRef.current, start: "top 78%" },
+            });
+            gsap.from(".pshow", {
+                y: 60,
+                rotationX: 12,
+                opacity: 0,
+                transformPerspective: 1200,
+                duration: 1,
+                ease: "power3.out",
+                stagger: 0.15,
+                scrollTrigger: { trigger: ".pshow-grid", start: "top 80%" },
             });
         }, sectionRef);
         return () => ctx.revert();
@@ -49,8 +126,14 @@ export default function Portfolio() {
                     </p>
                 </div>
 
+                <div className="pshow-grid">
+                    {featured.map((item) => (
+                        <Showcase key={item.id} item={item} />
+                    ))}
+                </div>
+
                 <div className="portfolio-grid">
-                    {portfolioData.map((item) => (
+                    {others.map((item) => (
                         <div key={item.id} className="uiverse-parent">
                             <div className="uiverse-card">
                                 <div className="uiverse-logo">

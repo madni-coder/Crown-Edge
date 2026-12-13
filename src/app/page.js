@@ -9,16 +9,12 @@ import Contact from "../components/Contact";
 import Footer from "../components/Footer";
 import ResponsiveWrapper from "../components/ResponsiveWrapper";
 import SectionScroller from "../components/SectionScroller";
-import EnquireNow from "../components/EnquireNow";
-import { EnquireNowProvider } from "../context/EnquireNowContext";
 
 export default function Home() {
     return (
-        <EnquireNowProvider>
             <ResponsiveWrapper>
                 <SectionScroller />
                 <Header />
-                <EnquireNow />
                 <Hero />
 
                 <main className="main-content">
@@ -32,6 +28,5 @@ export default function Home() {
 
                 <Footer />
             </ResponsiveWrapper>
-        </EnquireNowProvider>
     );
 }

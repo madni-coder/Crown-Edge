@@ -7,7 +7,6 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { gsap } from "../../lib/gsap";
 import { smoothScrollTo } from "../../utils/animations";
-import { useEnquireNow } from "../../context/EnquireNowContext";
 import { useMagnetic } from "../../hooks/useMagnetic";
 import "./Header.css";
 
@@ -39,7 +38,6 @@ const Header = () => {
     const [isScrolled, setIsScrolled] = useState(false);
     const pathname = usePathname();
     const logoRef = useRef(null);
-    const { openEnquiry } = useEnquireNow();
     const magnetic = useMagnetic(0.3);
 
     useEffect(() => {
@@ -114,17 +112,16 @@ const Header = () => {
                         </ul>
                     </nav>
 
-                    <button
+                    <Link
+                        href="/contact"
                         ref={magnetic.ref}
                         onMouseMove={magnetic.onMouseMove}
                         onMouseLeave={magnetic.onMouseLeave}
-                        onClick={() => openEnquiry()}
                         className="header__cta btn btn-primary header__nav--desktop-only"
                         data-cursor="Go"
-                        type="button"
                     >
                         Start a Project
-                    </button>
+                    </Link>
 
                     <button
                         className={`header__menu-toggle ${isMenuOpen ? "header__menu-toggle--active" : ""}`}
@@ -168,16 +165,13 @@ const Header = () => {
                                 </motion.li>
                             ))}
                             <motion.li variants={itemVariants}>
-                                <button
+                                <Link
+                                    href="/contact"
                                     className="btn btn-primary header__mobile-cta"
-                                    type="button"
-                                    onClick={() => {
-                                        setIsMenuOpen(false);
-                                        openEnquiry();
-                                    }}
+                                    onClick={() => setIsMenuOpen(false)}
                                 >
                                     Start a Project
-                                </button>
+                                </Link>
                             </motion.li>
                         </motion.ul>
                     </motion.nav>
